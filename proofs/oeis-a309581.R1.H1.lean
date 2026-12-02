@@ -3,7 +3,7 @@ import OMAReductions.R_oeis_a309581_R1
 /-!
 Pell periods for primes congruent to 3 modulo 8.
 Uses the defining Pell recurrence, the supplementary quadratic reciprocity law for 2,
-and the matrix A = [[2,1],[1,0]]. The root conjecture about density remains open.
+and the matrix A = [[2,1],[1,0]]. This proof does not establish the density statement.
 Known mathematical result recorded at https://oeis.org/A309581/internal.
 Related source: Jianing Song, Entry points and periods of Lucas sequences,
 https://oeis.org/A053027/a053027_1.pdf, Sections 1 and 2 (Proposition 2.1).
