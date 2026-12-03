@@ -1,0 +1,138 @@
+{
+  "checkedAtUtc": "2026-12-03T16:18:47.174424+00:00",
+  "claim": "r(J-1) = liftMany 12 888 - 147",
+  "status": "independent finite computation plus paper transport; not Lean-checked",
+  "initialStates": 887,
+  "terminal": {
+    "offset": 494,
+    "state": 741,
+    "weightedCost": 494
+  },
+  "indexCorrection": "x_493=800; x_494=741; x_495=888 is the crossing update, outside the bounded trajectory.",
+  "observations": {
+    "492": {
+      "788": 887
+    },
+    "493": {
+      "800": 887
+    },
+    "494": {
+      "741": 887
+    }
+  },
+  "transportStages": [
+    {
+      "weight": 12,
+      "boundary_digits": 3,
+      "offset_digits": 3,
+      "terminal_digits": 3,
+      "deficit": 147,
+      "terminal_sha256_ascii": "75f7313c20144e39edcf57a14733d074aee0c482320d5178ee0ef2f2608c2996"
+    },
+    {
+      "weight": 11,
+      "boundary_digits": 6,
+      "offset_digits": 5,
+      "terminal_digits": 6,
+      "deficit": 147,
+      "terminal_sha256_ascii": "ccdcf52ce93202fd3ea210d43e045fc5c6cf812ae2263aa11aab3e69e8c4a966"
+    },
+    {
+      "weight": 10,
+      "boundary_digits": 11,
+      "offset_digits": 7,
+      "terminal_digits": 11,
+      "deficit": 147,
+      "terminal_sha256_ascii": "4ddc884fa1443f8b9c445ef9b20940d8ba4df8ef33c15df6c9d4dfd769bcc1e0"
+    },
+    {
+      "weight": 9,
+      "boundary_digits": 22,
+      "offset_digits": 12,
+      "terminal_digits": 22,
+      "deficit": 147,
+      "terminal_sha256_ascii": "61847ef049d444465af81311920b667fefb3c986b559a3d107fd28c92699023a"
+    },
+    {
+      "weight": 8,
+      "boundary_digits": 43,
+      "offset_digits": 23,
+      "terminal_digits": 43,
+      "deficit": 147,
+      "terminal_sha256_ascii": "9ec2dcf79c4b664e321b4bf2e93443b631d556cde0d8428bb8f68f1e4b7f58e2"
+    },
+    {
+      "weight": 7,
+      "boundary_digits": 86,
+      "offset_digits": 44,
+      "terminal_digits": 86,
+      "deficit": 147,
+      "terminal_sha256_ascii": "0c44f1f16cca57e914fe33d68dd39d89de5cdeb8cd4a6f64b98d541f32419828"
+    },
+    {
+      "weight": 6,
+      "boundary_digits": 170,
+      "offset_digits": 86,
+      "terminal_digits": 170,
+      "deficit": 147,
+      "terminal_sha256_ascii": "ce875b8cb45fbb4ab2b5d0f761f7fd6a0a95f5b9e408ee06ffa15903b040d8d3"
+    },
+    {
+      "weight": 5,
+      "boundary_digits": 340,
+      "offset_digits": 171,
+      "terminal_digits": 340,
+      "deficit": 147,
+      "terminal_sha256_ascii": "0091d0acc0eacc0b573d3ed857f0b62c1024e7ce434346d310f18bccb4528edc"
+    },
+    {
+      "weight": 4,
+      "boundary_digits": 679,
+      "offset_digits": 340,
+      "terminal_digits": 679,
+      "deficit": 147,
+      "terminal_sha256_ascii": "483356e35bbe4432f950df23906f6ab953c7ffd0aef2899f78a6a2f7e711567c"
+    },
+    {
+      "weight": 3,
+      "boundary_digits": 1357,
+      "offset_digits": 679,
+      "terminal_digits": 1357,
+      "deficit": 147,
+      "terminal_sha256_ascii": "caa96b4b2c63b042e6576b671f1e706862fceb27d9d566081946b33668862f41"
+    },
+    {
+      "weight": 2,
+      "boundary_digits": 2712,
+      "offset_digits": 1357,
+      "terminal_digits": 2712,
+      "deficit": 147,
+      "terminal_sha256_ascii": "2cdf52d9542abdaa6f32de2c8ae392124d1017ef06927cf0f2d40be80f0c48f9"
+    },
+    {
+      "weight": 1,
+      "boundary_digits": 5424,
+      "offset_digits": 2713,
+      "terminal_digits": 5424,
+      "deficit": 147,
+      "terminal_sha256_ascii": "4fbd00bc37755345f507c428e48e2310ca06e82a3c042942f1f96364f5687dde"
+    },
+    {
+      "weight": 0,
+      "boundary_digits": 10847,
+      "offset_digits": 5424,
+      "terminal_digits": 10847,
+      "deficit": 147,
+      "terminal_sha256_ascii": "7c62f411979cee0fb41b4b6b82d1d263ad6918eda0ac9b16aa58383c093cf0c7"
+    }
+  ],
+  "previousRemainderDecimal": {
+    "file": "precedent-exact-decimal.txt",
+    "digits": 10847,
+    "sha256_ascii_no_newline": "7c62f411979cee0fb41b4b6b82d1d263ad6918eda0ac9b16aa58383c093cf0c7",
+    "first32": "96567720210615277724211521110612",
+    "last32": "80822628348078167447465069425262"
+  },
+  "scope": "Finite enumeration of all base states and exact algebraic transports; no direct enumeration of the canonical orbit to J, no proof of infinitely many zeros.",
+  "script_sha256": "c42d99d13b57d22b681ca3ced80785a7dea36a42964518a3b9bc3cab2482b514"
+}

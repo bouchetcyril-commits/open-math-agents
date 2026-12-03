@@ -1,0 +1,40 @@
+{
+  "checkedAtUtc": "2026-12-03T16:13:37.576526+00:00",
+  "status": "private-Lean-pass-conditional-on-H1",
+  "theorem": "A279732GreedyConsequence.certified_greedy_saturation_of_H1",
+  "statement": "OMA.R_oeis_a279732_R1.H1 -> exists n, J <= n and partialSum n + 1 = factorial (J+1)",
+  "assumption": "The exact registered greedy-realization H1; no H2 assumption.",
+  "thirdParty": {
+    "author": "rothsa",
+    "boardNote": 1019784,
+    "announcedAtUtc": "2026-12-02T21:32:16.525986+00:00",
+    "source": "https://lefttosolve.com/api/desk/board?problem=oeis-a279732",
+    "status": "Announced ACCEPTED; proof source not recovered or imported here. HTTP 429/500/502 prevent conclusions about presence in the inspected fork branches."
+  },
+  "modelAttribution": "minimumnz, reduction R1 and board note 614655",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "run": {
+    "exit_code": 0,
+    "seconds": 41.05,
+    "peak_working_set_bytes": 3355688960,
+    "process_memory_cap_bytes": 5368709120,
+    "minimum_system_available_bytes": 15594139648,
+    "system_memory_reserve_bytes": 8589934592,
+    "stop_reason": null
+  },
+  "files": {
+    "A279732GreedyConsequence.lean": "540e752a91b72e1b60f4deebe260d89b28a5ceb9e14944b82ae9eed65b5f4ad5",
+    "A279732GreedyConsequence.log": "100b8d99c1391c2f5cbd6e5934108bc799d612363823ad7367b2b09b03cc5ec8",
+    "A279732GreedyConsequence-run.json": "5385296936eec7e285d03624fa9e9e05a6f4f2e2c73d1a1e38333c53e16edf10",
+    "lib/A279732CertificateBase.lean": "2e969c12633c47fe2d0cc4884ae68ef0b3aaba2efd3a968214524510f22f3f9a",
+    "lib/A279732Certificate12.lean": "ae1811dffa510392c33815ac1ecf466d59021f0faf59fa1e4bc48233055d0b44",
+    "lib/A279732ExactZero.lean": "a9ba813044bf1534800bc065be356cc42362979626dd209a0ec62bf6ceb12588",
+    "h1-board-current.json": "73c8d02938ad080750a787bc7e8d4c5d06a203abe828b5f46e7a20abb24ae4f0",
+    "greedy-realization-review.md": "d273fcc89b0dc978a7e69ff0b38031584427ff2d2a530aaac7530284a1ff4da8"
+  },
+  "publication": "private; no official check and no submission"
+}

@@ -1,0 +1,2 @@
+'A279732BeforeZeroCost.cost_before_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732BeforeZeroCost.certified_previous_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

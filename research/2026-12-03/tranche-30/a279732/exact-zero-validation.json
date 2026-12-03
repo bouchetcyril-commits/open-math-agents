@@ -1,0 +1,66 @@
+{
+  "recorded_at_utc": "2026-12-03T16:07:59.001434+00:00",
+  "status": "private_kernel_pass",
+  "theorem": "A279732Forcing.certified_exact_zero",
+  "statement": "r (tri (liftMany 12 888) + offsetMany 12 888 494) = 0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warnings": 0,
+  "compile_order": [
+    "A279732CertificateBase",
+    "A279732Certificate12",
+    "A279732ExactZero"
+  ],
+  "sources": {
+    "work\\tranche30\\a279732\\lib\\A279732CertificateBase.lean": {
+      "sha256": "2e969c12633c47fe2d0cc4884ae68ef0b3aaba2efd3a968214524510f22f3f9a",
+      "bytes": 31155
+    },
+    "work\\tranche30\\a279732\\lib\\A279732CertificateBase.olean": {
+      "sha256": "2233d27c7b6d1aaf23328d741909d4549190c10ee2bfd9dd1d39025432700758",
+      "bytes": 3494024
+    },
+    "work\\tranche30\\a279732\\lib\\A279732Certificate12.lean": {
+      "sha256": "ae1811dffa510392c33815ac1ecf466d59021f0faf59fa1e4bc48233055d0b44",
+      "bytes": 404825
+    },
+    "work\\tranche30\\a279732\\lib\\A279732Certificate12.olean": {
+      "sha256": "dca446fe002045aad8982cf9ad3efb30bd6ba32254e2bba56dbccb8219dccd94",
+      "bytes": 10905656
+    },
+    "work\\tranche30\\a279732\\lib\\A279732ExactZero.lean": {
+      "sha256": "a9ba813044bf1534800bc065be356cc42362979626dd209a0ec62bf6ceb12588",
+      "bytes": 4055
+    },
+    "work\\tranche30\\a279732\\lib\\A279732ExactZero.olean": {
+      "sha256": "13f368d140d712ac21be24efb709508963a7bb1d5921813007d3ae739aa00dd6",
+      "bytes": 743200
+    }
+  },
+  "prerequisites": {
+    "OMAReductions/R_oeis_a279732_R1.lean": {
+      "sha256": "292dc456443355929080a9f3e22d4a557368d015d516e8dfad29e7115b4924ed",
+      "bytes": 4761
+    },
+    "OMAStatements/S_oeis_a279732.lean": {
+      "sha256": "9d6ac4eadd86e59e7e6cad91cf2bae1c98a2ea9366ef49dd976698f71b083df7",
+      "bytes": 1822
+    }
+  },
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "run": {
+    "exit_code": 0,
+    "seconds": 43.05,
+    "peak_working_set_bytes": 3435290624,
+    "process_memory_cap_bytes": 5368709120,
+    "minimum_system_available_bytes": 15123070976,
+    "system_memory_reserve_bytes": 8589934592,
+    "stop_reason": null
+  },
+  "scope": "One exact distant zero; does not establish infinitely many zeros or unbounded forcing weights.",
+  "official_status": "Not submitted as this standalone exact-zero theorem"
+}

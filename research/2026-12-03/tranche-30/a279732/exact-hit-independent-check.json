@@ -1,0 +1,85 @@
+{
+  "recorded_at_utc": "2026-12-03T15:53:22.662766+00:00",
+  "method": "Recursive cost evaluation; independent direct enumeration of 888 initial states, then exact symbolic transport of the index only.",
+  "d": 12,
+  "k": 888,
+  "zero_initial_hit": 0,
+  "positive_initial_hit_set": [
+    494
+  ],
+  "positive_initial_count": 887,
+  "stages": [
+    {
+      "q": 12,
+      "k": "888",
+      "h": "494"
+    },
+    {
+      "q": 11,
+      "k_digits": 6,
+      "h_digits": 5
+    },
+    {
+      "q": 10,
+      "k_digits": 11,
+      "h_digits": 7
+    },
+    {
+      "q": 9,
+      "k_digits": 22,
+      "h_digits": 12
+    },
+    {
+      "q": 8,
+      "k_digits": 43,
+      "h_digits": 23
+    },
+    {
+      "q": 7,
+      "k_digits": 86,
+      "h_digits": 44
+    },
+    {
+      "q": 6,
+      "k_digits": 170,
+      "h_digits": 86
+    },
+    {
+      "q": 5,
+      "k_digits": 340,
+      "h_digits": 171
+    },
+    {
+      "q": 4,
+      "k_digits": 679,
+      "h_digits": 340
+    },
+    {
+      "q": 3,
+      "k_digits": 1357,
+      "h_digits": 679
+    },
+    {
+      "q": 2,
+      "k_digits": 2712,
+      "h_digits": 1357
+    },
+    {
+      "q": 1,
+      "k_digits": 5424,
+      "h_digits": 2713
+    },
+    {
+      "q": 0,
+      "k_digits": 10847,
+      "h_digits": 5424
+    }
+  ],
+  "block_digits": 10847,
+  "offset_digits": 5424,
+  "rank_digits": 21694,
+  "block_sha256": "b8d370e66f1d9229f5874498b7b9bad974365178516a88c45e01df593cdbde39",
+  "offset_sha256": "34d786a5aac65a6ee65e73acbe1cf3faa3626e0549d07f9742211bc011d08146",
+  "rank_sha256": "87d8eda4beda12a9f613200da276fadc04a402184df743b6c47831148613fdad",
+  "scope": "Finite computational confirmation and arithmetic of proposed exact rank; not a Lean theorem for this exact rank."
+}

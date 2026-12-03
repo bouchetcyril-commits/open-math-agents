@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-12-03T16:10:30.416603+00:00",
+  "literal_digits": 21694,
+  "literal_sha256": "87d8eda4beda12a9f613200da276fadc04a402184df743b6c47831148613fdad",
+  "exact_bytes_equal": true,
+  "root_input_file": "rang-exact-decimal.txt",
+  "independent_input_file": "exact-hit-independent-rank.txt",
+  "source_sha256": "5de9fca548132f71d2ba939f97e39bf29a2e52cb2aaec4009be7fc1fdd0fb889",
+  "source_bytes": 22198,
+  "status": "input_equality_checked_compilation_pending"
+}

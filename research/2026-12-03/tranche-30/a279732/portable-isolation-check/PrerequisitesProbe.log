@@ -1,0 +1,2 @@
+OMA.S_oeis_a279732.a (n : ℕ) : ℕ
+OMA.R_oeis_a279732_R1.H2 : Prop

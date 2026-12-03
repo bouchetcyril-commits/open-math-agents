@@ -1,0 +1,29 @@
+[
+  {
+    "module": "OMAStatements/S_oeis_a279732",
+    "exit_code": 0,
+    "seconds": 40.07,
+    "peak_bytes": 3593355264,
+    "minimum_available_bytes": 14982979584,
+    "stop_reason": null,
+    "log": "<espace-de-travail>\\work\\tranche30\\a279732\\portable-isolation-check\\OMAStatements_S_oeis_a279732.log"
+  },
+  {
+    "module": "OMAReductions/R_oeis_a279732_R1",
+    "exit_code": 0,
+    "seconds": 41.57,
+    "peak_bytes": 3466395648,
+    "minimum_available_bytes": 15035473920,
+    "stop_reason": null,
+    "log": "<espace-de-travail>\\work\\tranche30\\a279732\\portable-isolation-check\\OMAReductions_R_oeis_a279732_R1.log"
+  },
+  {
+    "module": "PrerequisitesProbe",
+    "exit_code": 0,
+    "seconds": 40.56,
+    "peak_bytes": 3349630976,
+    "minimum_available_bytes": 15494643712,
+    "stop_reason": null,
+    "log": "<espace-de-travail>\\work\\tranche30\\a279732\\portable-isolation-check\\PrerequisitesProbe.log"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-03",
+  "graine": {
+    "d": 12,
+    "K": 888,
+    "maximum": 681,
+    "franchissements_positifs": {
+      "494": 887
+    }
+  },
+  "iterations": 12,
+  "premiers_chiffres": "46626622933378371891732929968070",
+  "derniers_chiffres": "65957076607567859093960010572574",
+  "nombre_de_chiffres": 21694,
+  "sha256_chiffres_ascii_sans_fin_de_ligne": "87d8eda4beda12a9f613200da276fadc04a402184df743b6c47831148613fdad",
+  "longueur_decalage": 5424,
+  "controles_canoniques": [
+    {
+      "base": 187,
+      "offset_base": 36,
+      "bloc": 17765,
+      "offset": 223,
+      "rang": 157806718,
+      "observation": {
+        "157806494": 17546,
+        "157806717": 17749,
+        "157806718": 0,
+        "157806719": 224
+      }
+    },
+    {
+      "base": 189,
+      "offset_base": 39,
+      "bloc": 18144,
+      "offset": 228,
+      "rang": 164611668,
+      "observation": {
+        "164611439": 17907,
+        "164611667": 18127,
+        "164611668": 0,
+        "164611669": 229
+      }
+    },
+    {
+      "base": 194,
+      "offset_base": 42,
+      "bloc": 19109,
+      "offset": 236,
+      "rang": 182586731,
+      "observation": {
+        "182586494": 18873,
+        "182586730": 19089,
+        "182586731": 0,
+        "182586732": 237
+      }
+    }
+  ]
+}

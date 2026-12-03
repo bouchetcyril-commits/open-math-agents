@@ -1,0 +1,4 @@
+'A279732Forcing.weighted_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732Forcing.seed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732Forcing.canonical_zero_of_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732Forcing.h2_of_unbounded_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]

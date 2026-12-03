@@ -1,0 +1,246 @@
+{
+  "elapsed_seconds": 2.752953000133857,
+  "method": "Recursive A,C costs plus backward safe-state dynamic programming.",
+  "verified": [
+    {
+      "d": 1,
+      "k": 110,
+      "max_cost": 47,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 1,
+      "k": 187,
+      "max_cost": 61,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 1,
+      "k": 189,
+      "max_cost": 61,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 2,
+      "k": 126,
+      "max_cost": 74,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 2,
+      "k": 168,
+      "max_cost": 83,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 2,
+      "k": 286,
+      "max_cost": 109,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 3,
+      "k": 101,
+      "max_cost": 81,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 3,
+      "k": 149,
+      "max_cost": 99,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 3,
+      "k": 150,
+      "max_cost": 103,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 4,
+      "k": 235,
+      "max_cost": 161,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 4,
+      "k": 239,
+      "max_cost": 161,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 4,
+      "k": 263,
+      "max_cost": 166,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 5,
+      "k": 201,
+      "max_cost": 161,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 5,
+      "k": 230,
+      "max_cost": 190,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 5,
+      "k": 236,
+      "max_cost": 190,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 6,
+      "k": 311,
+      "max_cost": 240,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 6,
+      "k": 334,
+      "max_cost": 247,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 6,
+      "k": 356,
+      "max_cost": 254,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 7,
+      "k": 429,
+      "max_cost": 313,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 7,
+      "k": 444,
+      "max_cost": 321,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 7,
+      "k": 447,
+      "max_cost": 321,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 8,
+      "k": 451,
+      "max_cost": 359,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 8,
+      "k": 453,
+      "max_cost": 359,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 8,
+      "k": 459,
+      "max_cost": 359,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 9,
+      "k": 517,
+      "max_cost": 417,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 9,
+      "k": 519,
+      "max_cost": 417,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 9,
+      "k": 533,
+      "max_cost": 427,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 10,
+      "k": 632,
+      "max_cost": 513,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 10,
+      "k": 639,
+      "max_cost": 513,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 10,
+      "k": 652,
+      "max_cost": 513,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 11,
+      "k": 723,
+      "max_cost": 582,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 11,
+      "k": 738,
+      "max_cost": 594,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 11,
+      "k": 745,
+      "max_cost": 594,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 12,
+      "k": 888,
+      "max_cost": 681,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 12,
+      "k": 899,
+      "max_cost": 694,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 12,
+      "k": 910,
+      "max_cost": 708,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 0,
+      "k": 6215,
+      "max_cost": 157,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 1,
+      "k": 8127,
+      "max_cost": 326,
+      "all_initial_states_safe": true
+    },
+    {
+      "d": 2,
+      "k": 5252,
+      "max_cost": 384,
+      "all_initial_states_safe": true
+    }
+  ],
+  "large_block": {
+    "expression": "g^12(888), g(K)=(K+1)(K+2)/2-1",
+    "decimal_digits": 10847,
+    "sha256_decimal": "b8d370e66f1d9229f5874498b7b9bad974365178516a88c45e01df593cdbde39",
+    "lower_time_decimal_digits": 21694
+  }
+}

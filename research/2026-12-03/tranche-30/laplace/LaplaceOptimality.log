@@ -1,0 +1,2 @@
+'LaplaceOptimality.sharp_privacy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplaceOptimality.rectangle_mass_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

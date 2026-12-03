@@ -1,0 +1,3 @@
+'A279732GreedyConsequence.J_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732GreedyConsequence.saturation_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732GreedyConsequence.certified_greedy_saturation_of_H1' depends on axioms: [propext, Classical.choice, Quot.sound]

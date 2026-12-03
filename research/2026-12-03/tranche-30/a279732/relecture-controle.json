@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-03",
+  "seed": {
+    "d": 12,
+    "k": 888,
+    "maximum": 681,
+    "initial_states": 888,
+    "all_first_crossings_equal": true,
+    "largest_hit_offset": 494
+  },
+  "block": {
+    "expression": "g^12(888)",
+    "index_digits": 10847,
+    "start_time_digits": 21694,
+    "generic_width_digits": 5425,
+    "transported_width_digits": 5424,
+    "index_sha256": "b8d370e66f1d9229f5874498b7b9bad974365178516a88c45e01df593cdbde39"
+  },
+  "scope": "Integer arithmetic plus source review, not Lean and not infinitely many seeds."
+}

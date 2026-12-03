@@ -1,0 +1,4 @@
+'A279732AfterZero.offset_bound' does not depend on any axioms
+'A279732AfterZero.remainder_after_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732AfterZero.next_remainder_decimal_eq' does not depend on any axioms
+'A279732AfterZero.certified_next_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

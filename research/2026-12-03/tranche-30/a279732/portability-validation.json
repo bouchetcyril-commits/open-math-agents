@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-03T16:20:53.420521+00:00",
+  "dependency_sources_match_original_manifest": true,
+  "original_certified_files_unchanged": true,
+  "isolated_imports_verified": true,
+  "test_scope": "Two dependencies rebuilt, actual imports checked in independent directory; four certificates retain their preceding audits. Final script adds absolute lookup of Lake executable after this run; help and source syntax checked.",
+  "files": {
+    "reproduce.py": "be17fa770a7f98029247fd80f3c6b65a6d9babb0fa81d8eb82dea462d7d7b5c0",
+    "portable-sources.json": "d71eb739fe36ec261b5682b7ddf6fe73e1c780513940b5784572e18a434b387b",
+    "REPRODUCTION.md": "86ed5750e6edcf9cc334b81e8150dbc203d1f23a32be05ae893410092188423b",
+    "DEPENDENCIES.md": "8128abdbada0405afdcb0456bdc57b8e3ec6226b9dfdc1b755c03b5a51c744ac",
+    "third-party/open-math-agents-LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "third-party/open-math-agents-NOTICE": "562faf24f36bb83156d823d27a6758bff4d16e326a2228385ed8ee8765be4372"
+  }
+}

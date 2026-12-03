@@ -1,0 +1,32 @@
+{
+  "lean_version": "4.33.1",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "lib/OMAReductions/R_oeis_a279732_R1.lean": {
+      "sha256": "292dc456443355929080a9f3e22d4a557368d015d516e8dfad29e7115b4924ed",
+      "bytes": 4761
+    },
+    "lib/OMAStatements/S_oeis_a279732.lean": {
+      "sha256": "9d6ac4eadd86e59e7e6cad91cf2bae1c98a2ea9366ef49dd976698f71b083df7",
+      "bytes": 1822
+    },
+    "lib/A279732CertificateBase.lean": {
+      "sha256": "2e969c12633c47fe2d0cc4884ae68ef0b3aaba2efd3a968214524510f22f3f9a",
+      "bytes": 31155
+    },
+    "lib/A279732Certificate12.lean": {
+      "sha256": "ae1811dffa510392c33815ac1ecf466d59021f0faf59fa1e4bc48233055d0b44",
+      "bytes": 404825
+    },
+    "lib/A279732ExactZero.lean": {
+      "sha256": "a9ba813044bf1534800bc065be356cc42362979626dd209a0ec62bf6ceb12588",
+      "bytes": 4055
+    },
+    "lib/A279732DecimalZero.lean": {
+      "sha256": "5de9fca548132f71d2ba939f97e39bf29a2e52cb2aaec4009be7fc1fdd0fb889",
+      "bytes": 22198
+    }
+  },
+  "dependency_copy": "byte-for-byte, no CRLF conversion"
+}

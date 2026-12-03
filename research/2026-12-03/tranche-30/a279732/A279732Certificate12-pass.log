@@ -1,0 +1,3 @@
+'A279732Forcing.certified_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732Forcing.certified_remote_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732Forcing.certified_exact_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

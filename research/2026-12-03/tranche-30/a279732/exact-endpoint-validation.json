@@ -1,0 +1,35 @@
+{
+  "recordedAtUtc": "2026-12-03T16:23:59.488351+00:00",
+  "status": "private-Lean-pass",
+  "theorems": [
+    "A279732Forcing.certified_endpoint",
+    "A279732Forcing.certified_previous_exact",
+    "A279732Forcing.certified_previous_decimal"
+  ],
+  "statement": "r (J_decimal - 1) = liftMany 12 888 - 147",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "run": {
+    "exit_code": 0,
+    "seconds": 45.06,
+    "peak_working_set_bytes": 3538481152,
+    "process_memory_cap_bytes": 5368709120,
+    "minimum_system_available_bytes": 15674593280,
+    "system_memory_reserve_bytes": 8589934592,
+    "stop_reason": null
+  },
+  "method": "Kernel-certified 888-entry table for F12(x)=494; seed bound excludes x=431; exact endpoint transport preserves deficit147; canonical entry bridge.",
+  "files": {
+    "A279732ExactEndpoint.lean": "7634b7bd631e3d96f50060d97aba3494aef82de935160cfcb7027a04b2b13200",
+    "A279732ExactEndpoint.log": "ed7d02c34cdd55eef07f77382f3e62d401e5f4bc587ac5773870c5ba167f96c5",
+    "A279732ExactEndpoint-run.json": "ce391da47b6c49d37f264f075d89f1158fffd4674e38b90cfc21d02f9327f793",
+    "lib/A279732CertificateBase.lean": "2e969c12633c47fe2d0cc4884ae68ef0b3aaba2efd3a968214524510f22f3f9a",
+    "lib/A279732Certificate12.lean": "ae1811dffa510392c33815ac1ecf466d59021f0faf59fa1e4bc48233055d0b44",
+    "lib/A279732ExactZero.lean": "a9ba813044bf1534800bc065be356cc42362979626dd209a0ec62bf6ceb12588",
+    "lib/A279732DecimalZero.lean": "5de9fca548132f71d2ba939f97e39bf29a2e52cb2aaec4009be7fc1fdd0fb889"
+  },
+  "limits": "No infinitude claim, no unconditional realization by the greedy sequence; no official submission."
+}

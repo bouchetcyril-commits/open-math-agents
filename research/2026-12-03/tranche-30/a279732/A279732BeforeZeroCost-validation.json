@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-03T17:19:37.239387+01:00",
+  "status": "private_kernel_pass",
+  "sha256": "bec6418ae4f3951452056bf7792a71f100cb246159302511cacd18a4406969ee",
+  "bytes": 1732,
+  "theorem": "A279732BeforeZeroCost.certified_previous_cost",
+  "conclusion": "C (r (J_decimal - 1)) = offsetMany 12 888 494",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warnings": 0,
+  "run": {
+    "exit_code": 0,
+    "seconds": 39.05,
+    "peak_working_set_bytes": 3384815616,
+    "process_memory_cap_bytes": 5368709120,
+    "minimum_system_available_bytes": 15009619968,
+    "system_memory_reserve_bytes": 8589934592,
+    "stop_reason": null
+  },
+  "existing_modules_modified": false
+}

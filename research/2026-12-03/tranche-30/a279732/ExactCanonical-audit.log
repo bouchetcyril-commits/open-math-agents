@@ -1,0 +1,2 @@
+'A279732Forcing.canonical_entry_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279732Forcing.canonical_zero_of_exact_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

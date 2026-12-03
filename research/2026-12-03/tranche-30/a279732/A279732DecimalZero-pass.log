@@ -1,0 +1,2 @@
+'A279732Forcing.J_decimal_eq' does not depend on any axioms
+'A279732Forcing.certified_decimal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

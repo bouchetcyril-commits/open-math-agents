@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "seconds": 110.61,
+  "peak_working_set_bytes": 3912003584,
+  "process_memory_cap_bytes": 5368709120,
+  "minimum_system_available_bytes": 13128306688,
+  "system_memory_reserve_bytes": 8589934592,
+  "stop_reason": null
+}

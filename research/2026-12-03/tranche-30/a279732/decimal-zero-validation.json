@@ -1,0 +1,44 @@
+{
+  "recorded_at_utc": "2026-12-03T16:12:14.932253+00:00",
+  "status": "private_kernel_pass",
+  "module": "A279732DecimalZero",
+  "source_sha256": "5de9fca548132f71d2ba939f97e39bf29a2e52cb2aaec4009be7fc1fdd0fb889",
+  "source_bytes": 22198,
+  "olean_sha256": "a24dd6cc58be52d99e5583f50c8753b42256d412df529c5929e2e7e3b7486b45",
+  "theorems": {
+    "A279732Forcing.J_decimal_eq": {
+      "proof": "rfl",
+      "axioms": []
+    },
+    "A279732Forcing.certified_decimal_zero": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "warnings": 0,
+  "run": {
+    "exit_code": 0,
+    "seconds": 41.05,
+    "peak_working_set_bytes": 3392643072,
+    "process_memory_cap_bytes": 5368709120,
+    "minimum_system_available_bytes": 15745728512,
+    "system_memory_reserve_bytes": 8589934592,
+    "stop_reason": null
+  },
+  "input_audit": {
+    "recorded_at_utc": "2026-12-03T16:10:30.416603+00:00",
+    "literal_digits": 21694,
+    "literal_sha256": "87d8eda4beda12a9f613200da276fadc04a402184df743b6c47831148613fdad",
+    "exact_bytes_equal": true,
+    "root_input_file": "rang-exact-decimal.txt",
+    "independent_input_file": "exact-hit-independent-rank.txt",
+    "source_sha256": "5de9fca548132f71d2ba939f97e39bf29a2e52cb2aaec4009be7fc1fdd0fb889",
+    "source_bytes": 22198,
+    "status": "input_equality_checked_compilation_pending"
+  },
+  "scope": "One exact zero at the supplied decimal index; no claim of infinitely many zeros.",
+  "official_status": "Not submitted as this standalone theorem"
+}

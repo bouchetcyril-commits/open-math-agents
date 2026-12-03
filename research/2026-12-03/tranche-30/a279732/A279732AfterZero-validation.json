@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-03T17:16:08.092510+01:00",
+  "source_sha256": "c55c175c0b0a0a48c6c54c4a67e60189fc1757995309e60df679a70c05da510a",
+  "source_bytes": 6540,
+  "run": {
+    "exit_code": 0,
+    "seconds": 39.56,
+    "peak_working_set_bytes": 3370827776,
+    "process_memory_cap_bytes": 5368709120,
+    "minimum_system_available_bytes": 15264206848,
+    "system_memory_reserve_bytes": 8589934592,
+    "stop_reason": null
+  },
+  "verified": [
+    "offsetMany 12 888 494 + 1 <= liftMany 12 888",
+    "r (J_decimal + 1) = offsetMany 12 888 494 + 1",
+    "decimal literal equals offset + 1"
+  ],
+  "decimal": {
+    "K_digits": 10847,
+    "H_plus_one_digits": 5424,
+    "H_plus_one_sha256_digits": "0563ef77912fbeae6985f7eb2bc9c7a5d01626ee8ff9e6043c9004d6c10f0043",
+    "H_plus_one_le_K": true,
+    "first_60": "439471774316884377821278839757801112299515603366450823448355",
+    "last_60": "435508193790204915055300065704428673831405529322098768451230"
+  },
+  "previous_cost_identity": "paper_only",
+  "warnings": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
