@@ -6,12 +6,10 @@ Source : https://oeis.org/A243700
 Réduction dérivée de `reductions/oeis-a243700.R1.lean` par @perturbedmuffin :
 ses calculs de quotients, de limites décalées et de résidus sont conservés.
 
-Nous retirons son ancienne H2 en la démontrant à partir de la moyenne H1.
-La minimalité lexicographique fournit un compétiteur global explicite ; un
-stock fini et un potentiel naturel excluent ensuite deux mauvais indices
-successifs à partir d'un certain rang. Les trois hypothèses restantes sont
-l'ancienne H1, l'ancienne H3 et l'ancienne H4. Ceci est une réduction
-conditionnelle de la conjecture racine, pas une preuve de cette conjecture.
+La moyenne implique l'absence de deux indices mauvais consécutifs à terme.
+La moyenne et la borne inférieure impliquent la convergence vers la diagonale
+aux indices mauvais. Les deux hypothèses restantes sont la moyenne et les
+bornes grossières de la réduction de @perturbedmuffin.
 -/
 
 namespace A243700Greedy
@@ -236,6 +234,264 @@ lemma eventually_no_adjacent_bad
   exact (not_lt_of_ge (hupp.trans hlow)) (hstrict n hn hpairn.1 hpairn.2)
 
 end A243700Counting
+
+namespace A243700GoodRuns
+
+/-- A real endpoint estimate for an integer quotient that increases by at least
+one at every step of a good interval. This is a private draft, not Lean-checked. -/
+lemma length_le_twenty_eta
+    (q : ℕ → ℕ) {u v : ℕ} (huv : u ≤ v) {c eta : ℝ}
+    (hc : c ≤ 4 / 5) (heta : eta ≤ 1 / 20)
+    (hstep : ∀ j, u ≤ j → j < v → q j + 1 ≤ q (j + 1))
+    (hlower : (c - eta) * u ≤ (q u : ℝ))
+    (hupper : (q v : ℝ) ≤ (c + eta) * v) :
+    (v : ℝ) - u ≤ 20 * eta * u := by
+  have hlin : ∀ k, u ≤ k → k ≤ v → q u + (k - u) ≤ q k := by
+    intro k huk
+    induction k, huk using Nat.le_induction with
+    | base => simp
+    | succ k huk ih =>
+        intro hkv
+        have hprev := ih (by omega)
+        have hnext := hstep k huk (by omega)
+        omega
+  have hcount : (q u : ℝ) + ((v - u : ℕ) : ℝ) ≤ q v := by
+    exact_mod_cast hlin v huv le_rfl
+  rw [Nat.cast_sub huv] at hcount
+  have hnonneg : (0 : ℝ) ≤ (v : ℝ) - u := sub_nonneg.mpr (by exact_mod_cast huv)
+  have hcoeff : (1 / 10 : ℝ) ≤ 1 - c - eta := by linarith
+  have hmul := mul_le_mul_of_nonneg_right hcoeff hnonneg
+  nlinarith
+
+/-- The coarse lower bound forces a strict increase of consecutive integral
+quotients. The recurrence and every inequality are stated over the reals. -/
+lemma quotient_increases {j a r s : ℕ} (hj : 0 < j)
+    (hlower : (9 / 10 : ℝ) * j ≤ a)
+    (hprev : (r : ℝ) ≤ (17 / 20 : ℝ) * ((j : ℝ) - 1))
+    (hrec : (a : ℝ) + ((j : ℝ) - 1) * r = (j : ℝ) * s) :
+    r + 1 ≤ s := by
+  by_contra h
+  have hs : s ≤ r := by omega
+  have hjr : (0 : ℝ) < j := by exact_mod_cast hj
+  have hsr : (s : ℝ) ≤ r := by exact_mod_cast hs
+  have hmul := mul_le_mul_of_nonneg_left hsr hjr.le
+  nlinarith
+
+end A243700GoodRuns
+
+namespace A243700FreeUpper
+
+open OMA.S_oeis_a243700 Filter Finset
+open scoped Topology
+
+theorem free_eventually_upper {a : ℕ → ℕ} (ha : IsA243700 a)
+    (hmean : Tendsto
+      (fun n : ℕ => ((∑ k ∈ Icc 1 n, a k : ℕ) : ℝ) / (n : ℝ)^2)
+      atTop (𝓝 (1 / 2 + Real.sqrt 3 / 6)))
+    (hlower : ∀ᶠ n : ℕ in atTop, (9 / 10 : ℝ) ≤ (a n : ℝ) / n) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ i : ℕ in atTop,
+      (∀ k : ℕ, 1 ≤ k → k < i → a k ≠ i) →
+      (a i : ℝ) / i < 1 + ε := by
+  classical
+  intro ε hε
+  let S (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, a k
+  let q (n : ℕ) : ℕ := S n / n
+  let c : ℝ := 1 / 2 + Real.sqrt 3 / 6
+  let eta : ℝ := min (1 / 20) (ε / 160)
+  have heta : 0 < eta := lt_min (by norm_num) (by positivity)
+  have heta₁ : eta ≤ 1 / 20 := min_le_left _ _
+  have heta₂ : eta ≤ ε / 160 := min_le_right _ _
+  have hc : c ≤ 4 / 5 := by
+    have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)
+    have hn := Real.sqrt_nonneg (3 : ℝ)
+    dsimp [c]
+    nlinarith
+  have hlim : Tendsto (fun n : ℕ => (S n : ℝ) / (n : ℝ)^2) atTop (𝓝 c) := hmean
+  have hclose : ∀ᶠ n : ℕ in atTop, |(S n : ℝ) / (n : ℝ)^2 - c| < eta := by
+    simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp hlim) eta heta
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hclose.and hlower)
+  have quotient_bounds {n : ℕ} (hn : N ≤ n) (hnpos : 0 < n) (hg : n ∣ S n) :
+      (c - eta) * n ≤ (q n : ℝ) ∧ (q n : ℝ) ≤ (c + eta) * n := by
+    have hnreal : (0 : ℝ) < n := by exact_mod_cast hnpos
+    have hnorm : (q n : ℝ) / n = (S n : ℝ) / (n : ℝ)^2 := by
+      dsimp [q]
+      rw [Nat.cast_div_charZero hg, div_div, pow_two]
+    have habs := abs_lt.mp (hN n hn).1
+    constructor
+    · apply le_of_lt
+      apply (lt_div_iff₀ hnreal).mp
+      rw [hnorm]
+      linarith
+    · apply le_of_lt
+      apply (div_lt_iff₀ hnreal).mp
+      rw [hnorm]
+      linarith
+  have step {j : ℕ} (hj : N ≤ j) (hjpos : 0 < j)
+      (hg : j ∣ S j) (hg' : j + 1 ∣ S (j + 1)) : q j + 1 ≤ q (j + 1) := by
+    have he₀ : j * q j = S j := Nat.mul_div_cancel' hg
+    have he₁ : (j + 1) * q (j + 1) = S (j + 1) := Nat.mul_div_cancel' hg'
+    have hs : S (j + 1) = S j + a (j + 1) := by
+      exact sum_Icc_succ_top (by omega) _
+    have he : a (j + 1) + j * q j = (j + 1) * q (j + 1) := by omega
+    apply A243700GoodRuns.quotient_increases (j := j + 1) (a := a (j + 1)) (by omega)
+    · exact (le_div_iff₀ (by positivity : (0 : ℝ) < (j + 1 : ℕ))).mp
+        (hN (j + 1) (by omega)).2
+    · have hq := (quotient_bounds hj hjpos hg).2
+      have hmul := mul_le_mul_of_nonneg_right
+        (show c + eta ≤ (17 / 20 : ℝ) by linarith) (Nat.cast_nonneg (α := ℝ) j)
+      push_cast
+      linarith
+    · have heR : (a (j + 1) : ℝ) + (j : ℝ) * (q j : ℝ) =
+          ((j : ℝ) + 1) * (q (j + 1) : ℝ) := by exact_mod_cast he
+      simpa only [Nat.cast_add, Nat.cast_one, add_sub_cancel_right] using heR
+  obtain ⟨K, hK⟩ := exists_nat_gt (8 / ε)
+  refine eventually_atTop.2 ⟨max 2 (max N K), ?_⟩
+  intro i hi hfree
+  have hi₂ : 2 ≤ i := le_trans (le_max_left _ _) hi
+  have hiN : N ≤ i := by omega
+  have hiK : K ≤ i := by omega
+  have hip : (0 : ℝ) < i := by exact_mod_cast (show 0 < i by omega)
+  have hiR : (2 : ℝ) ≤ i := by exact_mod_cast hi₂
+  have hsize : (8 : ℝ) ≤ ε * i := by
+    have hiK' : (K : ℝ) ≤ i := by exact_mod_cast hiK
+    have hquot : 8 / ε ≤ (i : ℝ) := hK.le.trans hiK'
+    have hmul := (div_le_iff₀ hε).mp hquot
+    nlinarith
+  apply (div_lt_iff₀ hip).2
+  let x := a i
+  by_cases hsmall : x ≤ i + 1
+  · have hx : (a i : ℝ) ≤ (i : ℝ) + 1 := by exact_mod_cast hsmall
+    nlinarith
+  have hxlarge : i + 2 ≤ x := by omega
+  have allgood {t : ℕ} (hit : i < t) (htx : t < x) : t ∣ S t := by
+    by_contra hbad
+    have htfree : ∀ k : ℕ, 1 ≤ k → k < i → a k ≠ t := by
+      intro k hk _ heq
+      have hv := ha.1.2.2.2.2 k hk
+      exact hbad (heq ▸ hv)
+    have hle := A243700Greedy.le_of_fresh_large ha hi₂ hfree hit htfree
+    dsimp [x] at htx
+    omega
+  have hgu : i + 1 ∣ S (i + 1) := allgood (by omega) (by omega)
+  have hgv : x - 1 ∣ S (x - 1) := allgood (by omega) (by omega)
+  have hrun := A243700GoodRuns.length_le_twenty_eta q
+    (u := i + 1) (v := x - 1) (by omega) hc heta₁
+    (fun j hju hjv => step (by omega) (by omega)
+      (allgood (by omega) (by omega)) (allgood (by omega) (by omega)))
+    (quotient_bounds (by omega) (by omega) hgu).1
+    (quotient_bounds (by omega) (by omega) hgv).2
+  rw [Nat.cast_sub (by omega : 1 ≤ x)] at hrun
+  push_cast at hrun
+  have hmul := mul_le_mul_of_nonneg_right
+    (show 20 * eta ≤ ε / 8 by linarith) (show (0 : ℝ) ≤ (i : ℝ) + 1 by positivity)
+  have hpos := mul_nonneg hε.le (show (0 : ℝ) ≤ (i : ℝ) - 1 by linarith)
+  change (x : ℝ) < (1 + ε) * i
+  nlinarith
+
+end A243700FreeUpper
+
+namespace A243700Counting
+
+open Filter
+
+/-- The natural-valued potential is eventually constant. -/
+lemma eventually_potential_eq
+    (stock birth death : ℕ → ℕ) (bad : ℕ → Prop) [DecidablePred bad] (N : ℕ)
+    (hbalance : ∀ n, N ≤ n →
+      stock (n + 1) + death (n + 1) = stock n + birth (n + 1))
+    (hbirth : ∀ n, N ≤ n → birth (n + 1) ≤ 1)
+    (hbad : ∀ n, N ≤ n → bad (n + 1) → birth (n + 1) = 0)
+    (hprev : ∀ n, N ≤ n → birth (n + 1) = 1 → death (n + 1) = 0 →
+      bad n ∧ death n = 1) :
+    ∀ᶠ n in atTop,
+      stock (n + 1) + (if bad (n + 1) then death (n + 1) else 0) =
+      stock n + (if bad n then death n else 0) := by
+  classical
+  let P (n : ℕ) : ℕ := stock n + if bad n then death n else 0
+  have hle (n : ℕ) (hn : N ≤ n) : P (n + 1) ≤ P n := by
+    have hbal := hbalance n hn
+    have hb := hbirth n hn
+    dsimp [P]
+    by_cases hnext : bad (n + 1)
+    · have hb0 := hbad n hn hnext
+      simp only [if_pos hnext]
+      split_ifs <;> omega
+    · simp only [if_neg hnext, add_zero]
+      by_cases hbd : birth (n + 1) ≤ death (n + 1)
+      · split_ifs <;> omega
+      · have hb1 : birth (n + 1) = 1 := by omega
+        have hd0 : death (n + 1) = 0 := by omega
+        obtain ⟨hcur, hd1⟩ := hprev n hn hb1 hd0
+        simp only [if_pos hcur]
+        omega
+  have hanti : AntitoneOn P (Set.Ici N) := antitoneOn_nat_Ici_of_succ_le hle
+  have hex : ∃ v : ℕ, ∃ n : ℕ, N ≤ n ∧ P n = v := ⟨P N, N, le_rfl, rfl⟩
+  obtain ⟨k, hk, hmin⟩ := Nat.find_spec hex
+  refine eventually_atTop.2 ⟨k, ?_⟩
+  intro n hkn
+  have hn : N ≤ n := hk.trans hkn
+  have hlow : P k ≤ P (n + 1) := by
+    rw [hmin]
+    exact Nat.find_min' hex ⟨n + 1, by omega, rfl⟩
+  have hupp : P n ≤ P k := hanti hk hn hkn
+  have he : P (n + 1) = P n := by
+    exact Nat.le_antisymm (hle n hn) (hupp.trans hlow)
+  exact he
+
+/-- At a bad day with a departure, equality of the stock potential forces a
+good next day with one birth and no departure. -/
+lemma birth_after_bad_death_of_potential_eq
+    (stock birth death : ℕ → ℕ) (bad : ℕ → Prop) [DecidablePred bad] (n : ℕ)
+    (hbalance : stock (n + 1) + death (n + 1) = stock n + birth (n + 1))
+    (hbirth : birth (n + 1) ≤ 1)
+    (hbad : bad (n + 1) → birth (n + 1) = 0)
+    (hstable :
+      stock (n + 1) + (if bad (n + 1) then death (n + 1) else 0) =
+      stock n + (if bad n then death n else 0))
+    (hn : bad n) (hd : death n = 1) :
+    ¬ bad (n + 1) ∧ birth (n + 1) = 1 ∧ death (n + 1) = 0 := by
+  have hnext : ¬ bad (n + 1) := by
+    intro hx
+    have hb0 := hbad hx
+    simp only [if_pos hx, if_pos hn, hd] at hstable
+    omega
+  simp only [if_neg hnext, if_pos hn, hd, Nat.add_zero] at hstable
+  exact ⟨hnext, by omega, by omega⟩
+
+end A243700Counting
+
+namespace A243700NoCollision
+
+/-- Exclusion arithmétique locale. Les six bornes sont les versions entières
+exactes de 0,77r < q < 0,81r, 0,88r < x < r et r < y < 1,10r.
+Ce lemme ne fournit aucune borne asymptotique sur la suite A243700. -/
+theorem no_collision (r q x y : ℕ) (hr : 2 ≤ r)
+    (hdiv : r ∣ (r - 2) * q + x + y)
+    (hql : 77 * r < 100 * q) (hqu : 100 * q < 81 * r)
+    (hxl : 88 * r < 100 * x) (hxu : x < r)
+    (hyl : r < y) (hyu : 10 * y < 11 * r) : False := by
+  have hxy : 2 * q < x + y := by omega
+  have hzpos : 0 < x + y - 2 * q := Nat.sub_pos_of_lt hxy
+  have hzlt : x + y - 2 * q < r := by omega
+  have hprod := congrArg (fun t : ℕ => t * q) (Nat.sub_add_cancel hr)
+  have hsum := Nat.sub_add_cancel hxy.le
+  have he : (r - 2) * q + x + y = r * q + (x + y - 2 * q) := by
+    nlinarith
+  rw [he] at hdiv
+  have hzdiv : r ∣ x + y - 2 * q :=
+    (Nat.dvd_add_iff_right (dvd_mul_right r q)).mpr hdiv
+  exact (not_le_of_gt hzlt) (Nat.le_of_dvd hzpos hzdiv)
+
+/-- Forme directement indexée par n : r = n + 1 et S(n-1) = (n-1)q. -/
+theorem no_collision_at_index (n q x y : ℕ) (hn : 1 ≤ n)
+    (hdiv : n + 1 ∣ (n - 1) * q + x + y)
+    (hql : 77 * (n + 1) < 100 * q) (hqu : 100 * q < 81 * (n + 1))
+    (hxl : 88 * (n + 1) < 100 * x) (hxu : x < n + 1)
+    (hyl : n + 1 < y) (hyu : 10 * y < 11 * (n + 1)) : False := by
+  apply no_collision (n + 1) q x y (by omega) _ hql hqu hxl hxu hyl hyu
+  simpa only [show n + 1 - 2 = n - 1 by omega] using hdiv
+
+end A243700NoCollision
 
 namespace OMA.R_oeis_a243700_R2
 
@@ -650,19 +906,356 @@ def H1 : Prop :=
       Tendsto (fun n : ℕ => ((∑ k ∈ Finset.Icc 1 n, a k : ℕ) : ℝ)/(n : ℝ)^2)
         atTop (𝓝 (Real.sqrt 3 / 6 + 1 / 2))
 
-/-- Les termes aux indices de sommes indivisibles approchent la diagonale. -/
-def H2 : Prop :=
-  ∀ a : ℕ → ℕ, IsA243700 a → ∀ ε : ℝ, 0 < ε →
-      ∀ᶠ n : ℕ in atTop, (¬ n ∣ ∑ k ∈ Finset.Icc 1 n, a k) →
-        |(a n : ℝ)/n - 1| < ε
-
 /-- Bornes qui restreignent les translatées entières des deux résidus. -/
-def H3 : Prop :=
+def H2 : Prop :=
   ∀ a : ℕ → ℕ, IsA243700 a → ∀ᶠ n : ℕ in atTop,
       9/10 ≤ (a n : ℝ)/n ∧ (a n : ℝ)/n ≤ 37/10
 
+theorem diagonal_of_mean_bounds (hMean : H1) (hBounds : H2) :
+  ∀ a : ℕ → ℕ, IsA243700 a → ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ n : ℕ in atTop, (¬ n ∣ ∑ k ∈ Finset.Icc 1 n, a k) →
+        |(a n : ℝ)/n - 1| < ε := by
+  classical
+  let psum (a : ℕ → ℕ) (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, a k
+
+  let seen (a : ℕ → ℕ) (n : ℕ) : Finset ℕ := (Icc 1 n).image a
+
+  let good (a : ℕ → ℕ) (n : ℕ) : Prop := n ∣ psum a n
+
+  let stock (a : ℕ → ℕ) (n : ℕ) : Finset ℕ :=
+    ((Icc 1 n).filter (fun k => k ∣ psum a k)) \ seen a n
+
+  have mem_seen {a : ℕ → ℕ} {n t : ℕ} :
+      t ∈ seen a n ↔ ∃ k, 1 ≤ k ∧ k ≤ n ∧ a k = t := by
+    simp [seen, and_assoc, and_comm]
+
+  have mem_stock {a : ℕ → ℕ} {n t : ℕ} :
+      t ∈ stock a n ↔ 1 ≤ t ∧ t ≤ n ∧ good a t ∧ t ∉ seen a n := by
+    simp [stock, good, and_assoc]
+
+  have seen_succ (a : ℕ → ℕ) (n : ℕ) :
+      seen a (n+1) = insert (a (n+1)) (seen a n) := by
+    ext t
+    simp only [mem_insert, mem_seen]
+    constructor
+    · rintro ⟨k, hk, hkn, rfl⟩
+      by_cases h : k = n+1
+      · exact Or.inl (congrArg a h)
+      · exact Or.inr ⟨k, hk, by omega, rfl⟩
+    · rintro (rfl | ⟨k, hk, hkn, rfl⟩)
+      · exact ⟨n+1, by omega, le_rfl, rfl⟩
+      · exact ⟨k, hk, by omega, rfl⟩
+
+  let entry (a : ℕ → ℕ) (n : ℕ) : Prop := good a n ∧ n ∉ seen a n
+
+  have stock_change (a : ℕ → ℕ) (n : ℕ) [Decidable (entry a (n+1))] :
+      stock a (n+1) =
+        if entry a (n+1) then insert (n+1) ((stock a n).erase (a (n+1)))
+        else (stock a n).erase (a (n+1)) := by
+    classical
+    by_cases he : entry a (n+1) <;> simp only [he, if_true, if_false] <;> ext t
+    all_goals
+      by_cases ht : t = n+1
+      · subst t
+        simp only [entry, mem_stock, mem_insert, mem_erase, seen_succ] at *
+        grind
+      · simp only [mem_stock, mem_insert, mem_erase, seen_succ] at *
+        grind
+
+  have stock_balance {a : ℕ → ℕ}
+      (pos : ∀ k ≥ 1, 1 ≤ a k)
+      (inj : ∀ i j, 1 ≤ i → 1 ≤ j → a i = a j → i = j)
+      (values_good : ∀ k ≥ 1, good a (a k)) (n : ℕ) :
+      (stock a (n+1)).card + (if a (n+1) < n+1 then 1 else 0) =
+        (stock a n).card + (if @decide (entry a (n+1)) (Classical.propDecidable _) then 1 else 0) := by
+    classical
+    have hx : a (n+1) ∉ seen a n := by
+      rw [mem_seen]
+      rintro ⟨k, hk, hkn, h⟩
+      have := inj k (n+1) hk (by omega) h
+      omega
+    have hmem : a (n+1) ∈ stock a n ↔ a (n+1) < n+1 := by
+      rw [mem_stock]
+      have := pos (n+1) (by omega)
+      have := values_good (n+1) (by omega)
+      grind
+    have hnew : n+1 ∉ (stock a n).erase (a (n+1)) := by
+      intro h
+      have hh := (mem_stock.mp (mem_of_mem_erase h)).2.1
+      omega
+    have herase : ((stock a n).erase (a (n+1))).card + (if a (n+1)<n+1 then 1 else 0) = (stock a n).card := by
+      by_cases hd : a (n+1)<n+1
+      · simp only [if_pos hd, card_erase_of_mem (hmem.mpr hd)]
+        have := card_pos.mpr ⟨_, hmem.mpr hd⟩
+        omega
+      · rw [erase_eq_of_notMem (hmem.not.mpr hd)]
+        simp [hd]
+    rw [stock_change]
+    by_cases he : entry a (n+1)
+    · simp only [decide_eq_true_eq, if_pos he, card_insert_of_notMem hnew]
+      omega
+    · simpa [he] using herase
+
+  have prev_exit {a : ℕ → ℕ}
+      (values_good : ∀ k ≥ 1, good a (a k))
+      (greedy : ∀ {i t}, 2 ≤ i → i ∉ seen a (i-1) → i < t → t ∉ seen a (i-1) → a i ≤ t)
+      {n : ℕ} (hn : 2 ≤ n) (hb : ¬good a n) (hf : n+1 ∉ seen a (n+1)) :
+      a n < n := by
+    have hfree : n ∉ seen a (n-1) := by
+      rw [mem_seen]
+      rintro ⟨k, hk, _, rfl⟩
+      exact hb (values_good k hk)
+    have hex : n+1 ∉ seen a (n-1) := by
+      intro h
+      obtain ⟨k, hk, hkn, h⟩ := mem_seen.mp h
+      exact hf (mem_seen.mpr ⟨k, hk, by omega, h⟩)
+    have hle := greedy hn hfree (Nat.lt_succ_self n) hex
+    have hne : a n ≠ n := fun h => hb (h ▸ values_good n (by omega))
+    have hne' : a n ≠ n+1 := fun h => hf (mem_seen.mpr ⟨n, by omega, by omega, h⟩)
+    omega
+
+  have prior_good_rules_out_entry {a : ℕ → ℕ}
+      (pos : ∀ k ≥ 1, 1 ≤ a k)
+      (inj : ∀ i j, 1 ≤ i → 1 ≤ j → a i = a j → i = j)
+      (first : a 1 = 1)
+      (greedy : ∀ {i t}, 2 ≤ i → i ∉ seen a (i-1) → i < t → t ∉ seen a (i-1) → a i ≤ t)
+      {n : ℕ} (hn : 2 ≤ n) (hbound : psum a n < (n+1)*n)
+      (hp : good a n) (he : entry a (n+1)) (hlarge : n+1 ≤ a (n+1)) : False := by
+    classical
+    obtain ⟨q, hq⟩ := hp
+    have hfree := he.2
+    rw [seen_succ, mem_insert] at hfree
+    have hfree' : n+1 ∉ seen a n := fun h => hfree (Or.inr h)
+    have hsum : psum a (n+1) = psum a n + a (n+1) := by
+      exact sum_Icc_succ_top (by omega) _
+    have hqsmall : q < n+1 := by
+      by_contra! h
+      have h' := Nat.mul_le_mul_left n h
+      rw [hq] at hbound
+      nlinarith
+    have hinj : Set.InjOn a (Icc 1 n : Finset ℕ) := by
+      intro i hi j hj hij
+      exact inj i j (mem_Icc.mp hi).1 (mem_Icc.mp hj).1 hij
+    have card : (seen a n).card = n := by
+      change ((Icc 1 n).image a).card = n
+      rw [card_image_of_injOn hinj, Nat.card_Icc]
+      omega
+    have parts : (∑ z ∈ seen a n, (z-1)) + n = psum a n := by
+      calc
+        _ = ∑ z ∈ seen a n, ((z-1)+1) := by simp [sum_add_distrib, card]
+        _ = ∑ z ∈ seen a n, z := by
+          apply sum_congr rfl
+          intro z hz
+          obtain ⟨k, hk, _, rfl⟩ := mem_seen.mp hz
+          have := pos k hk
+          omega
+        _ = _ := sum_image hinj
+    have two : a 2 ∈ seen a n := mem_seen.mpr ⟨2, by omega, hn, rfl⟩
+    have htwo : 1 < a 2 := by
+      have h := pos 2 (by omega)
+      by_contra! hs
+      have eq : a 2 = a 1 := by omega
+      have := inj 2 1 (by omega) (by omega) eq
+      omega
+    have singles : a 2-1 ≤ ∑ z ∈ seen a n, (z-1) :=
+      single_le_sum (fun z _ => Nat.zero_le (z-1)) two
+    have qtwo : 2 ≤ q := by
+      by_contra! h
+      have qcases : q=0 ∨ q=1 := by omega
+      rcases qcases with rfl | rfl <;> simp at hq <;> omega
+    have xupper : a (n+1) < (n+1)+q := by
+      by_contra! hbig
+      have included : Ioo (n+1) (n+1+q) ⊆ seen a n := by
+        intro z hz
+        by_contra hmissing
+        have h := greedy (i:=n+1) (t:=z) (by omega) (by simpa using hfree')
+          (mem_Ioo.mp hz).1 (by simpa using hmissing)
+        have := (mem_Ioo.mp hz).2
+        omega
+      have lower : (∑ _z ∈ Ioo (n+1) (n+1+q), (n+1)) ≤ ∑ z ∈ seen a n, (z-1) := by
+        calc
+          _ ≤ ∑ z ∈ Ioo (n+1) (n+1+q), (z-1) := sum_le_sum (by
+            intro z hz
+            have := (mem_Ioo.mp hz).1
+            omega)
+          _ ≤ _ := sum_le_sum_of_subset_of_nonneg included (by intros; omega)
+      have count : (Ioo (n+1) (n+1+q)).card = q-1 := by rw [Nat.card_Ioo]; omega
+      simp only [sum_const, nsmul_eq_mul, count] at lower
+      have qq : q-1+1=q := by omega
+      rw [hq] at parts
+      have hnumbers : (q-1)*(n+1) ≤ ∑ z ∈ seen a n, (z-1) := lower
+      generalize hsub : q-1 = u at hnumbers
+      have hs : q = u+1 := by omega
+      have hu : 1 ≤ u := by omega
+      rw [hs] at parts
+      nlinarith only [hnumbers, parts, hu]
+    obtain ⟨z, hz⟩ := he.1
+    rw [hsum, hq] at hz
+    have zl : q < z := by
+      by_contra! h
+      have h' := Nat.mul_le_mul_left (n+1) h
+      nlinarith
+    have zu : z < q+1 := by
+      by_contra! h
+      have h' := Nat.mul_le_mul_left (n+1) h
+      nlinarith
+    omega
+
+  have eventually_entry_after_bad_death {a : ℕ → ℕ} (ha : IsA243700 a)
+      {N : ℕ} (hN : 2 ≤ N) (upper : ∀ n ≥ N, psum a n < (n+1)*n) :
+      ∀ᶠ n in atTop, ¬ good a n → a n < n →
+        entry a (n+1) ∧ n+1 < a (n+1) := by
+    classical
+    obtain ⟨_, first, pos, inj, vg⟩ := ha.1
+    have valgood : ∀ k ≥ 1, good a (a k) := vg
+    have greedy {i t : ℕ} (hi : 2 ≤ i) (hfree : i ∉ seen a (i-1)) (hti : i<t)
+        (htfree : t ∉ seen a (i-1)) : a i ≤ t := by
+      refine A243700Greedy.le_of_fresh_large ha hi ?_ hti ?_
+      · intro k hk hki eq
+        exact hfree (mem_seen.mpr ⟨k, hk, by omega, eq⟩)
+      · intro k hk hki eq
+        exact htfree (mem_seen.mpr ⟨k, hk, by omega, eq⟩)
+    let birth (n : ℕ) : ℕ := if entry a n then 1 else 0
+    let death (n : ℕ) : ℕ := if a n < n then 1 else 0
+    have balance (n : ℕ) :
+        (stock a (n+1)).card + death (n+1) = (stock a n).card + birth (n+1) := by
+      simpa [birth, death] using stock_balance pos inj valgood n
+    have birth_le (n : ℕ) : birth n ≤ 1 := by dsimp [birth]; split <;> omega
+    have bad_birth (n : ℕ) (hb : ¬good a n) : birth n = 0 := by
+      have he : ¬entry a n := fun h => hb h.1
+      simp [birth, he]
+    have stable := A243700Counting.eventually_potential_eq
+      (fun n => (stock a n).card) birth death (fun n => ¬good a n) N
+      (fun n _ => balance n) (fun n _ => birth_le (n+1))
+      (fun n _ => bad_birth (n+1)) (by
+        intro n hn hb hd
+        have he : entry a (n+1) := by simpa [birth] using hb
+        have hl : n+1 ≤ a (n+1) := by simpa [death] using hd
+        have hbad : ¬good a n := fun hp =>
+          prior_good_rules_out_entry pos inj first greedy (by omega) (upper n hn) hp he hl
+        have hx := prev_exit valgood greedy (by omega : 2 ≤ n) hbad he.2
+        exact ⟨hbad, by simp [death, hx]⟩)
+    filter_upwards [stable] with n hn hbad hsmall
+    have hd : death n = 1 := by simp [death, hsmall]
+    obtain ⟨_, hb, hd0⟩ := A243700Counting.birth_after_bad_death_of_potential_eq
+      (fun n => (stock a n).card) birth death (fun n => ¬good a n) n
+      (balance n) (birth_le (n+1)) (bad_birth (n+1)) hn hbad hd
+    have he : entry a (n+1) := by simpa [birth] using hb
+    have hle : n+1 ≤ a (n+1) := by simpa [death] using hd0
+    have hne : a (n+1) ≠ n+1 := by
+      intro eq
+      exact he.2 (mem_seen.mpr ⟨n+1, by omega, le_rfl, eq⟩)
+    exact ⟨he, by omega⟩
+
+  have eventually_entry_of_h1 (h : H1)
+      (a : ℕ → ℕ) (ha : IsA243700 a) :
+      ∀ᶠ n in atTop, ¬good a n → a n<n → entry a (n+1) ∧ n+1<a (n+1) := by
+    have hc : Real.sqrt 3 / 6 + 1 / 2 < 1 := by
+      have hsq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
+      nlinarith
+    obtain ⟨N,hN⟩ := eventually_atTop.1 ((h a ha).eventually_lt_const hc)
+    have bounds (n : ℕ) (hn : max 2 N ≤ n) : psum a n < (n+1)*n := by
+      have hnn : (0:ℝ) < (n:ℝ)^2 := pow_pos (by exact_mod_cast (by omega : 0<n)) 2
+      have hs := (div_lt_one hnn).mp (hN n (by omega))
+      have hh : psum a n < n^2 := by exact_mod_cast hs
+      nlinarith
+    exact eventually_entry_after_bad_death ha (Nat.le_max_left 2 N) bounds
+
+
+  have h3_of_h1_h4_and_free_upper
+      (hmean : H1) (hbound : H2)
+      (hfree : ∀ a : ℕ → ℕ, IsA243700 a → ∀ ε : ℝ, 0<ε →
+        ∀ᶠ n in atTop, (∀ k, 1≤k → k<n → a k≠n) → (a n:ℝ)/n<1+ε) :
+      (∀ a : ℕ → ℕ, IsA243700 a → ∀ ε : ℝ, 0 < ε →
+        ∀ᶠ n : ℕ in atTop, (¬ n ∣ ∑ k ∈ Finset.Icc 1 n, a k) →
+          |(a n : ℝ)/n - 1| < ε) := by
+    classical
+    intro a ha ε hε
+    have vg : ∀ k ≥ 1, good a (a k) := ha.1.2.2.2.2
+    have bad_free (n : ℕ) (hn : ¬good a n) : ∀ k, 1≤k → k<n → a k≠n := by
+      intro k hk _ eq
+      exact hn (eq ▸ vg k hk)
+    let c : ℝ := Real.sqrt 3/6+1/2
+    have hc : (77/100:ℝ)<c ∧ c<(81/100:ℝ) := by
+      have hsq := Real.sq_sqrt (by norm_num : (0:ℝ)≤3)
+      have hnn := Real.sqrt_nonneg (3:ℝ)
+      dsimp [c]
+      constructor <;> nlinarith
+    have hqlim : Tendsto
+        (fun n : ℕ => ((psum a (n-1):ℝ)/((n-1:ℕ):ℝ))/((n+1:ℕ):ℝ))
+        atTop (𝓝 c) := by
+      have hh := (shiftedMean (hmean a ha) 2).comp
+        (tendsto_add_atTop_nat 1)
+      convert hh using 1
+      funext n
+      simp only [Function.comp_apply, show n+1-2=n-1 by omega, div_div]
+      rfl
+    have hlo := hqlim.eventually_const_lt hc.1
+    have hhi := hqlim.eventually_lt_const hc.2
+    have hnextfree := (tendsto_add_atTop_nat 1).eventually (hfree a ha (1/10) (by norm_num))
+    have hpair := (tendsto_add_atTop_nat 1).eventually (no_adjacent_of_mean hmean a ha)
+    have lower_bad : ∀ᶠ n in atTop, ¬good a n → n≤a n := by
+      filter_upwards [eventually_entry_of_h1 hmean a ha, hbound a ha,
+        hlo, hhi, hnextfree, hpair, eventually_ge_atTop (50:ℕ)]
+        with n he hb hql hqu hnext hp hn hbad
+      by_contra! hsmall
+      obtain ⟨hentry, hlarge⟩ := he hbad hsmall
+      have hp' : good a n ∨ good a (n-1) := by
+        simpa only [good, psum, show n+1-1=n by omega, show n+1-2=n-1 by omega] using hp
+      obtain ⟨q,hq⟩ := hp'.resolve_left hbad
+      have hn0 : (0:ℝ)<n := by exact_mod_cast (by omega : 0<n)
+      have hr0 : (0:ℝ)<((n+1:ℕ):ℝ) := by positivity
+      have hm0 : ((n-1:ℕ):ℝ)≠0 := by exact_mod_cast (by omega : n-1≠0)
+      have hqreal : ((psum a (n-1):ℝ)/((n-1:ℕ):ℝ))/((n+1:ℕ):ℝ)
+          = (q:ℝ)/((n+1:ℕ):ℝ) := by
+        rw [hq, Nat.cast_mul, mul_div_cancel_left₀ _ hm0]
+      rw [hqreal] at hql hqu
+      have eql : 77*(n+1)<100*q := by
+        have hh := (lt_div_iff₀ hr0).mp hql
+        exact_mod_cast (show (77:ℝ)*((n+1:ℕ):ℝ)<100*(q:ℝ) by nlinarith)
+      have equ : 100*q<81*(n+1) := by
+        have hh := (div_lt_iff₀ hr0).mp hqu
+        exact_mod_cast (show (100:ℝ)*(q:ℝ)<81*((n+1:ℕ):ℝ) by nlinarith)
+      have exl : 88*(n+1)<100*a n := by
+        have hh := (le_div_iff₀ hn0).mp hb.1
+        have hnr : (50:ℝ)≤n := by exact_mod_cast hn
+        exact_mod_cast (show (88:ℝ)*((n+1:ℕ):ℝ)<100*(a n:ℝ) by
+          push_cast
+          nlinarith)
+      have hnf : ∀ k, 1≤k → k<n+1 → a k≠n+1 := by
+        intro k hk hkn eq
+        exact hentry.2 (mem_seen.mpr ⟨k,hk,by omega,eq⟩)
+      have eyl : 10*a (n+1)<11*(n+1) := by
+        have hh := (div_lt_iff₀ hr0).mp (hnext hnf)
+        exact_mod_cast (show (10:ℝ)*(a (n+1):ℝ)<11*((n+1:ℕ):ℝ) by nlinarith)
+      have hs1 : psum a n = psum a (n-1)+a n := by
+        have hh : psum a ((n-1)+1) = psum a (n-1)+a ((n-1)+1) :=
+          sum_Icc_succ_top (by omega) _
+        simpa only [show n-1+1=n by omega] using hh
+      have hs2 : psum a (n+1) = psum a n+a (n+1) := sum_Icc_succ_top (by omega) _
+      have hdiv : n+1 ∣ (n-1)*q+a n+a (n+1) := by
+        have hh := hentry.1
+        change n+1 ∣ psum a (n+1) at hh
+        simpa only [hs2,hs1,hq] using hh
+      exact A243700NoCollision.no_collision_at_index n q (a n) (a (n+1))
+        (by omega) hdiv eql equ exl (by omega) hlarge eyl
+    filter_upwards [lower_bad, hfree a ha ε hε, eventually_ge_atTop (1:ℕ)]
+      with n hl hu hn hb
+    have hratio : (1:ℝ)≤(a n:ℝ)/n := by
+      apply (le_div_iff₀ (by exact_mod_cast (by omega : 0<n))).mpr
+      simpa using (show (n:ℝ)≤a n by exact_mod_cast hl hb)
+    have hupper := hu (bad_free n hb)
+    rw [abs_lt]
+    constructor <;> linarith
+
+  apply h3_of_h1_h4_and_free_upper hMean hBounds
+  intro a ha
+  apply A243700FreeUpper.free_eventually_upper ha
+  · simpa only [add_comm (1 / 2 : ℝ)] using hMean a ha
+  · exact (hBounds a ha).mono (fun _ hh => hh.1)
+
 /-- The six-slope asymptotic itself forces the coarse bounds. -/
-theorem bounds_of_six_slopes (h : type_of% @OMA.S_oeis_a243700.main) : H3 := by
+theorem bounds_of_six_slopes (h : type_of% @OMA.S_oeis_a243700.main) : H2 := by
   intro a ha
   filter_upwards [h a ha (1/20 : ℝ) (by norm_num)] with n hn
   obtain ⟨s, hs, hd⟩ := hn
@@ -673,8 +1266,9 @@ theorem bounds_of_six_slopes (h : type_of% @OMA.S_oeis_a243700.main) : H3 := by
   rw [abs_lt] at hd
   constructor <;> linarith [hb.1, hb.2, hd.1, hd.2]
 
-theorem main : H1 → H2 → H3 → type_of% @OMA.S_oeis_a243700.main := by
-  intro hmean hfree hbound
+theorem main : H1 → H2 → type_of% @OMA.S_oeis_a243700.main := by
+  intro hmean hbound
+  have hfree := diagonal_of_mean_bounds hmean hbound
   have hgap := no_adjacent_of_mean hmean
   intro a ha ε hε
   let S (n : ℕ) : ℕ := ∑ k ∈ Finset.Icc 1 n, a k
