@@ -1,6 +1,6 @@
 # Une famille explicite de diagonales rationnelles à trois variables
 
-3 décembre 2026. Pour tous rationnels (r,s,C) et tout entier (ellge1), la série
+3 décembre 2026. Pour tous rationnels \(r,s,C\) et tout entier \(\ell\ge1\), la série
 
 \[
 \sum_{n\ge0} C^n\frac{(r)_{\ell n}}{(\ell n)!}\frac{(s)_n}{n!}\,z^n

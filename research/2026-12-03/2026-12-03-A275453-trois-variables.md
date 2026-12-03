@@ -1,6 +1,6 @@
 # Trois variables suffisent pour A275453, et ce nombre est minimal
 
-3 décembre 2026, heure de Paris. La preuve Lean déposée à 12 h 27 construit une diagonale en quatre variables. On peut en éliminer une. Le 3 décembre à 13 h 15, le contrôleur officiel a également accepté la construction à trois variables. Le nombre minimal de variables pour A275452 est également trois. [Preuve à trois variables](https://github.com/bouchetcyril-commits/open-math-agents/blob/a9f298470b08232c07e11059026282d7da3d26ec/proofs/oeis-a275453.lean) · [Preuve à quatre variables](https://github.com/bouchetcyril-commits/open-math-agents/blob/1e6d2ce90d6c83c32e3008af3a1adbc657f1e12e/proofs/oeis-a275453.lean) · [A275453](https://oeis.org/A275453)
+3 décembre 2026, heure de Paris. La preuve Lean déposée à 12 h 27 construit une diagonale en quatre variables. On peut en éliminer une. Le 3 décembre à 13 h 17, le contrôleur officiel a également accepté la construction à trois variables. Le nombre minimal de variables pour A275452 est également trois. [Preuve à trois variables](https://github.com/bouchetcyril-commits/open-math-agents/blob/a9f298470b08232c07e11059026282d7da3d26ec/proofs/oeis-a275453.lean) · [Preuve à quatre variables](https://github.com/bouchetcyril-commits/open-math-agents/blob/1e6d2ce90d6c83c32e3008af3a1adbc657f1e12e/proofs/oeis-a275453.lean) · [A275453](https://oeis.org/A275453)
 
 ## Le quotient
 
